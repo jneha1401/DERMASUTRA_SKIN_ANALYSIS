@@ -59,13 +59,14 @@ jobs:
           echo "sample people: $photos"
           exit $missing
 
-      # enablement: true turns Pages on for the repository if it is off, so a
-      # fresh clone or fork does not have to visit Settings first. Without it
-      # the deploy job fails with "Pages is not enabled", which looks like a
-      # broken workflow rather than a missing setting.
+      # Pages must already be switched on for the repository, with its source
+      # set to GitHub Actions, under Settings -> Pages. This step reads that
+      # configuration; it cannot create it. `enablement: true` is documented
+      # as doing so, but the automatic GITHUB_TOKEN is not allowed to create a
+      # Pages site however its permissions are declared, so the step fails
+      # with "Resource not accessible by integration". Flip the setting by
+      # hand once, then re-run this workflow.
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
