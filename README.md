@@ -56,10 +56,16 @@ MediaPipe and a 3.6 MB model file, and Pages is files on a CDN.
 | Patient summary (`patient.html`) | Works, all six samples | Works |
 | Questionnaire (`intake.html`) | Shows the form, says it cannot analyse | Works end to end |
 
-`intake.js` asks `api/job/__probe__` on load. `serve.py` answers that with JSON
-even for a job it does not have; Pages answers with its own HTML 404. That one
-difference is how the page knows which copy it is, so the visitor is told
-before filling in eight steps rather than after.
+`web/data/host.json` says which copy a page is running in. It is tracked with
+`"pipeline": true`, because `serve.py` does have the analysis behind it, and
+the workflow overwrites it with `false` when it assembles the site. `intake.js`
+reads it on load, so the visitor is told before filling in eight steps rather
+than after.
+
+An earlier version probed for a missing endpoint instead. It worked, but a
+request that 404s puts a red error in the console of the published page, and a
+page that logs errors invites people to go looking for a bug that is not there.
+A file that exists in both copies answers the same question and stays quiet.
 
 `.github/workflows/pages.yml` does the deploy on every push to `main`. It
 copies `web/` to the site root and `samples/` underneath it, which is exactly

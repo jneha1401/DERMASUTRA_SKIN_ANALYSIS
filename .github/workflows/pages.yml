@@ -41,6 +41,12 @@ jobs:
           cp -r web/. _site/
           mkdir -p _site/samples
           cp -r samples/. _site/samples/
+          # Tell the pages they are the published copy. web/data/host.json is
+          # tracked with pipeline:true because serve.py does have the analysis
+          # behind it; here there is nothing to submit to, and intake.js uses
+          # this to say so up front instead of failing at the submit button.
+          printf '{\n  "pipeline": false\n}\n' > _site/data/host.json
+          cat _site/data/host.json
 
       # The reports are tracked, so they should already be here. If they are
       # not, the pages would load and then sit empty with a fetch error in the

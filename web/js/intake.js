@@ -154,15 +154,21 @@ async function submitToPipeline({ formData, photos }) {
  * the submit button cannot do anything, and finding that out after eight steps
  * of a form is a horrible way to be told.
  *
- * `serve.py` answers `api/job/<anything>` with JSON, even for a job it does
- * not have. A static host answers with its own 404 page, which is HTML. That
- * difference is the probe: it needs no new endpoint and no configuration.
+ * `data/host.json` says which copy this is. It is tracked with `true`, and the
+ * Pages workflow overwrites it with `false` when it assembles the site. The
+ * first version of this probed for a missing endpoint instead, which worked
+ * but put a red 404 in the console of the published page. A file that exists
+ * in both copies answers the same question and stays quiet.
+ *
+ * If it cannot be read at all, assume static: showing the notice when the
+ * pipeline is in fact there is a smaller harm than offering a submit button
+ * that cannot do anything.
  */
 async function hasPipeline() {
   try {
-    const response = await fetch('api/job/__probe__');
-    JSON.parse(await response.text());
-    return true;
+    const response = await fetch('data/host.json');
+    if (!response.ok) return false;
+    return (await response.json()).pipeline === true;
   } catch {
     return false;
   }

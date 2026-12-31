@@ -1,0 +1,4 @@
+{
+  "pipeline": true,
+  "_comment": "Tracked, and true here because serve.py serves this directory with the analysis behind it. The GitHub Pages workflow overwrites this file with false in the build artifact. intake.js reads it to decide whether the submit button can do anything. It is a file rather than a probe for a missing endpoint so that neither copy logs a 404 to the console."
+}
