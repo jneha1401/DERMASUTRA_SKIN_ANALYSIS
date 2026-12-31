@@ -147,12 +147,6 @@ def polygon_mask(
     return mask
 
 
-def disc_mask(shape: tuple[int, int], centre_px: tuple[int, int], radius_px: float) -> np.ndarray:
-    mask = np.zeros(shape, dtype=np.uint8)
-    cv2.circle(mask, centre_px, max(1, int(round(radius_px))), 255, -1)
-    return mask
-
-
 def skin_mask(image: ViewImage, landmarks: list[tuple[float, float]]) -> np.ndarray:
     """The face oval with eyes, brows and lips cut out.
 

@@ -29,7 +29,7 @@ import cv2
 import numpy as np
 
 from .imaging import ViewImage, skin_mask
-from .regions import FaceFrame, RegionMap, Subregion, anchor_image_point, assign_point, face_frame
+from .regions import FaceFrame, RegionMap, anchor_image_point, assign_point, face_frame
 from .schemas import Distribution, Observation, Spot
 
 DETECTOR_VERSION = "heuristic_v0"
@@ -1065,5 +1065,3 @@ def _squash(value: float) -> float:
     return float(1.0 - np.exp(-max(0.0, value)))
 
 
-def subregion_of(region_map: RegionMap, subregion_id: str) -> Subregion | None:
-    return region_map.subregion(subregion_id)
