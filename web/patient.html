@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dermasutra · Your skin summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="patient.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="patient">
+
+<header class="top">
+  <div class="brand">Dermasutra <em>your skin summary</em></div>
+  <div class="top-right">
+    <a class="btn" href="intake.html">Start an assessment</a>
+    <!-- The same report, read the other way. Both pages take ?report=, so the
+         link carries whichever report is open rather than the default one. -->
+    <a class="btn ghost" id="clinicalLink" href="index.html">Clinical view</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="notice" id="notice" hidden></p>
+
+  <p class="standfirst">
+    This is what the photographs you sent showed, and what your answers say about it.
+    It is a cosmetic assessment, not a medical one: nothing here is a diagnosis, and
+    nothing here replaces seeing a dermatologist.
+  </p>
+
+  <!-- A. The summary, under the product's own headings -->
+  <section class="block" id="summaryBlock">
+    <div class="summary" id="summary"></div>
+    <p class="fineprint" id="summaryNote"></p>
+  </section>
+
+  <!-- B. The map, with an explanation that fills as you hover -->
+  <section class="block" id="mapBlock">
+    <h2>Where we saw things</h2>
+    <p class="lede" id="mapLede"></p>
+
+    <div class="map-grid">
+      <div class="stage" id="stage">
+        <canvas id="scene"></canvas>
+        <div class="fallback" id="fallback"></div>
+        <div class="views" id="viewButtons">
+          <button type="button" data-az="-72">Right side</button>
+          <button type="button" data-az="0" class="on">Front</button>
+          <button type="button" data-az="72">Left side</button>
+        </div>
+        <div class="tip" id="tip" hidden></div>
+        <p class="orient"><span>your right</span><span>your left</span></p>
+      </div>
+
+      <aside class="explain" id="explain" aria-live="polite">
+        <p class="explain-rest">Move over any mark — on the face or on your photographs —
+          to read what it is.</p>
+      </aside>
+    </div>
+
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <!-- C. The photographs, when this report's own photographs are to hand -->
+  <section class="block" id="photoBlock" hidden>
+    <h2>On your photographs</h2>
+    <p class="lede">The same measurements, drawn where they were actually taken.
+      Hover any mark to read it.</p>
+    <div class="photos" id="photos"></div>
+  </section>
+
+  <section class="block" id="closing">
+    <h2>What this page can and cannot tell you</h2>
+    <ul class="plain" id="limits"></ul>
+    <p class="fineprint" id="disclaimer"></p>
+  </section>
+
+</main>
+
+<script type="module" src="js/patient.js"></script>
+</body>
+</html>

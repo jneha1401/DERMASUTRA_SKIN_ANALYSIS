@@ -1,0 +1,51 @@
+# Local environment and caches
+.venv/
+.claude/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# OS and editor leftovers. desktop.ini earns its line: this checkout lives in a
+# OneDrive folder, and OneDrive writes them into directories it syncs.
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# The face landmarker is 3.8 MB of model weights and is not ours to
+# redistribute. Fetch it instead:   python -m skin.fetch_model
+models/
+
+# Keys.
+#
+# This project only ever reads them - from the process environment, and from
+# the .env files listed in skin/paths.py. It never writes one. The wildcard is
+# here because .env.local and .env.production are the usual ways a key reaches
+# a public repository by accident; .env.example is tracked on purpose and holds
+# no value, only the names of the variables to set.
+.env
+.env.*
+!.env.example
+
+# Generated reports.
+#
+# Each of these is rebuilt by a single command, so they are build output, and
+# build output does not belong in a repository. They are also the only thing
+# here *derived* from the sample photographs, which are licensed "no
+# derivatives" - see samples/ATTRIBUTION.md. Both reasons point the same way:
+# the inputs are tracked, the things computed from them are not.
+#
+#     python tools/build_demo_data.py --quick
+#
+*.report.json
+run_output/
+web/data/report.json
+web/data/report-*.json
+web/data/samples.json
+
+# samples/sets/ is deliberately NOT ignored. The photographs are redistributed
+# here unmodified, with credit, under the dataset's own licence; the terms and
+# what they do and do not allow are in samples/ATTRIBUTION.md. Read that before
+# reusing them for anything.

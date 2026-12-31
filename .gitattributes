@@ -1,0 +1,17 @@
+# Normalise line endings in the repository, check out native on each machine.
+# Without this, a Windows checkout commits CRLF and every file looks rewritten
+# to anyone on Linux or macOS.
+* text=auto
+
+# Binary: never touch these, never try to diff them as text.
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.task  binary
+
+# The head mesh is text, but it is generated and enormous. Keep it out of
+# diffs so a one-line change elsewhere is still readable in a pull request.
+web/vendor/head/neutral_head.obj -diff linguist-generated
+
+# Vendored and generated assets should not colour the repository's language bar.
+web/vendor/** linguist-vendored

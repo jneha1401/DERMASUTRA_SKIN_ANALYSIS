@@ -1,0 +1,77 @@
+/* web/intake.css
+ * Only what sits around the questionnaire: the bar at the top and the panel
+ * shown while the pipeline runs. The questionnaire's own look is quiz.css.
+ */
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--body);
+  background: linear-gradient(var(--green-pale), #fff 620px) no-repeat #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.intake-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand { font: 700 19px/1 var(--serif); color: var(--ink); }
+.brand em { font: 400 13px/1 var(--sans); color: var(--soft); font-style: normal; margin-left: 8px; }
+
+/* `display: grid` below outranks the browser's own rule for [hidden], so the
+   panel has to be told to stay hidden explicitly. */
+.working[hidden] { display: none; }
+
+.working {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: rgba(247, 250, 248, 0.94);
+  padding: 20px;
+}
+
+.working-card {
+  width: min(520px, 100%);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px 26px;
+  box-shadow: 0 8px 28px rgba(23, 33, 43, 0.08);
+  text-align: center;
+}
+
+.working-card h2 { font: 700 22px/1.25 var(--serif); color: var(--ink); margin: 0 0 18px; }
+
+.working .track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--green-pale);
+  overflow: hidden;
+}
+
+.working .fill {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+  border-radius: 3px;
+  transition: width 400ms ease;
+}
+
+.working .step { margin: 14px 0 0; font-size: 14px; color: var(--body); }
+.working .fineprint { margin: 10px 0 0; font-size: 12.5px; color: var(--soft); line-height: 1.5; }
+.working .q-btn { margin-top: 18px; }
+.working.failed .fill { background: #b4472f; }
+
+.working-card .q-btn[hidden] { display: none; }

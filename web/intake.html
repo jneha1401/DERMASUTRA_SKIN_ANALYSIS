@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dermasutra · Skin assessment</title>
+<link rel="stylesheet" href="quiz.css">
+<link rel="stylesheet" href="intake.css">
+</head>
+<body>
+
+<header class="intake-top">
+  <div class="brand">Dermasutra <em>skin assessment</em></div>
+  <a class="q-link" href="index.html">See the last result →</a>
+</header>
+
+<!-- The questionnaire renders in here. Its markup is quiz.js's, not this file's. -->
+<div class="quiz-view"><div class="quiz" id="quiz"></div></div>
+
+<!-- Shown while the pipeline runs, and if it fails. -->
+<div class="working" id="working" hidden>
+  <div class="working-card">
+    <h2 id="workingTitle">Measuring your photographs</h2>
+    <div class="track"><div class="fill" id="workingFill"></div></div>
+    <p class="step" id="workingStep">Starting…</p>
+    <p class="fineprint" id="workingNote"></p>
+    <button type="button" class="q-btn" id="workingBack" hidden>Back to the questionnaire</button>
+  </div>
+</div>
+
+<script type="module" src="js/intake.js"></script>
+</body>
+</html>
