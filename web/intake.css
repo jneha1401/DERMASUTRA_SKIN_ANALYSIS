@@ -75,3 +75,31 @@ body {
 .working.failed .fill { background: #b4472f; }
 
 .working-card .q-btn[hidden] { display: none; }
+
+/* Shown on a copy of this page with no pipeline behind it - the published
+   GitHub Pages build. Deliberately not styled as an error: nothing has gone
+   wrong, the page simply cannot do the one thing that needs a server.
+
+   These are the quiz's own tokens (--green, --green-pale), not the
+   dashboard's (--accent). This page loads quiz.css and intake.css only, so
+   anything from styles.css resolves to nothing here. */
+.static-notice {
+  max-width: 44rem;
+  margin: 0 auto 1.75rem;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--green-line);
+  border-left: 3px solid var(--green);
+  border-radius: 6px;
+  background: var(--green-pale);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.static-notice strong { color: var(--green-deep); }
+
+.static-notice a {
+  color: var(--green-deep);
+  text-underline-offset: 2px;
+}

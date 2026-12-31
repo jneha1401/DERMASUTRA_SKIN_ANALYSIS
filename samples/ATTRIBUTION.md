@@ -22,9 +22,19 @@ conditions, and they are not equally forgiving:
   marketing page or anything sold is **not**, and that is a judgement for whoever is
   doing it — this file cannot settle it.
 - **ND — no derivatives.** Verbatim copies may be redistributed; adaptations may not.
-  That is why the files here are untouched, and why the measurements computed from
-  them are kept out of the repository (`web/data/report-*.json` is gitignored). A
-  report is derived from a photograph, and distributing one is the case ND covers.
+  That is why the files here are untouched: not cropped, not resized, not retouched.
+
+  The measurements computed from them (`web/data/report-*.json`) **are** in this
+  repository, and that is the one judgement call in this file. A report holds no
+  image data — it is counts, coordinates in a face frame, and labels. The reading
+  taken here is that measuring something is describing it, not adapting it, the way
+  a list of a painting's dimensions is not a copy of the painting. That reading is
+  arguable, and an earlier version of this file took the cautious one and kept the
+  reports out. They are here now because the published page is static and has no
+  pipeline behind it: without them the live site renders nothing at all.
+
+  If you disagree with that reading, the reports are rebuilt from the photographs
+  in one command, so removing them from a fork costs nothing.
 
 ## What that means for this repository
 

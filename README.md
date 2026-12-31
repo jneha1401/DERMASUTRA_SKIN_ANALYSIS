@@ -39,6 +39,33 @@ photos ──> landmarks (MediaPipe) ──> quality checks ──> detectors �
 | `skin/review.py` | The optional second opinion on the photographs. The only path that sends an image anywhere. |
 | `skin/providers.py` | The only place this project opens a socket. |
 
+## The published copy
+
+The dashboard is on GitHub Pages:
+
+**https://jneha1401.github.io/DERMASUTRA_SKIN_ANALYSIS/**
+
+It is the real pages reading real reports - six people, measured by the
+pipeline in this repository, with the mapping, the hover explanations and both
+summaries. What it cannot do is measure a new face. That needs Python,
+MediaPipe and a 3.6 MB model file, and Pages is files on a CDN.
+
+| Page | On Pages | Locally with `serve.py` |
+| --- | --- | --- |
+| Clinical review (`index.html`) | Works, all six samples | Works |
+| Patient summary (`patient.html`) | Works, all six samples | Works |
+| Questionnaire (`intake.html`) | Shows the form, says it cannot analyse | Works end to end |
+
+`intake.js` asks `api/job/__probe__` on load. `serve.py` answers that with JSON
+even for a job it does not have; Pages answers with its own HTML 404. That one
+difference is how the page knows which copy it is, so the visitor is told
+before filling in eight steps rather than after.
+
+`.github/workflows/pages.yml` does the deploy on every push to `main`. It
+copies `web/` to the site root and `samples/` underneath it, which is exactly
+the layout `serve.py` serves, so no path in the pages has to change. To turn it
+on in a fork: **Settings → Pages → Source: GitHub Actions**.
+
 ## Running it
 
 ```bash
@@ -101,15 +128,22 @@ written into a report, and scrubbed out of any provider error. See `.env.example
 
 ## What is not in this repository
 
-Four things are deliberately absent. If you have just cloned this and something
-seems missing, it is one of these.
+Three things are deliberately absent. If you have just cloned this and
+something seems missing, it is one of these.
 
 | Not here | Why | How to get it |
 |---|---|---|
 | **Any API key** | Read from the environment and from the `.env` files listed in `skin/paths.py`. This project never writes one. `.env`, `.env.*` and `.claude/` are gitignored; `.env.example` is tracked and holds only variable names. | Put `GROQ_API_KEY=...` in a `.env` beside this README. |
 | **`models/face_landmarker.task`** | 3.8 MB of Google's model weights, not ours to redistribute. | `python -m skin.fetch_model` |
-| **`web/data/report-*.json`** | Build output, and the only thing derived from the sample photographs — see the licence note below. | `python tools/build_demo_data.py --quick` |
 | **`.venv/`** | Yours, not mine. | `python -m venv .venv` then install `requirements.txt` |
+
+The six sample reports in `web/data/` **are** tracked, which is a change from
+how this repository started. They are build output, and build output usually
+has no business being committed — but the published page is static, so either
+the reports ship or the live site has nothing to render. Rebuild them with
+`python tools/build_demo_data.py --quick`. A run of your own photographs is
+still ignored: `web/data/report.json` and `web/data/report-intake-*.json` stay
+out, because those are about somebody who did not consent to a public dataset.
 
 A key never reaches a report, a log or a page. `skin/providers.py` scrubs the
 key and the account handle out of every provider error before it is stored, so

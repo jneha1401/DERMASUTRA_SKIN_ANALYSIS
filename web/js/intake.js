@@ -17,6 +17,9 @@ import { createQuiz } from './quiz.js';
 
 const POLL_MS = 1500;
 
+
+/** Whether a pipeline is answering behind this page. Set once, by main(). */
+let livePipeline = false;
 const $ = (selector) => document.querySelector(selector);
 
 /** The sample people this machine has photographs for. */
@@ -93,6 +96,16 @@ async function submitToPipeline({ formData, photos }) {
     return;
   }
 
+  if (!livePipeline) {
+    showWorking('Nothing to submit to',
+      'This published copy is files on a CDN: there is no pipeline behind it to measure a '
+      + 'face. Nothing was uploaded, and your photographs never left this browser. To run a '
+      + 'real assessment, clone the repository and start serve.py; the README has the three '
+      + 'commands. The finished reports linked from the top of this page were produced that way.');
+    progress(100, 'This copy is static.');
+    return;
+  }
+
   showWorking('Measuring your photographs',
     'The photographs were sent to the analysis running on this machine, and are deleted as '
     + 'soon as it has read them. One step does go further: it sends crops of whole regions '
@@ -132,8 +145,43 @@ async function submitToPipeline({ formData, photos }) {
   }
 }
 
+/** Is there a pipeline behind this page, or is it a static copy?
+ *
+ * This page is published two ways: by `serve.py`, which has the analysis
+ * behind it, and by GitHub Pages, which is files on a CDN and nothing else.
+ * The questionnaire is worth showing in both - it is the real form, and the
+ * mapping and the reports it links to work either way - but on a static copy
+ * the submit button cannot do anything, and finding that out after eight steps
+ * of a form is a horrible way to be told.
+ *
+ * `serve.py` answers `api/job/<anything>` with JSON, even for a job it does
+ * not have. A static host answers with its own 404 page, which is HTML. That
+ * difference is the probe: it needs no new endpoint and no configuration.
+ */
+async function hasPipeline() {
+  try {
+    const response = await fetch('api/job/__probe__');
+    JSON.parse(await response.text());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function main() {
   const [sets, sampleAnswers] = await Promise.all([loadSamples(), loadSampleAnswers()]);
+
+  livePipeline = await hasPipeline();
+  if (!livePipeline) {
+    const notice = $('#staticNotice');
+    notice.hidden = false;
+    notice.innerHTML = '<strong>This is the published copy, and it cannot analyse photographs.</strong> '
+      + 'The questionnaire below is the real one and you are welcome to walk through it, but '
+      + 'measuring a face needs the Python pipeline, which runs on your own machine. '
+      + '<a href="https://github.com/jneha1401/DERMASUTRA_SKIN_ANALYSIS#running-it">Run it locally</a> '
+      + 'to submit photographs, or look at a finished result: '
+      + '<a href="patient.html">your skin summary</a> or <a href="index.html">the clinical review</a>.';
+  }
 
   const samplePhotos = sets
     .filter((set) => set.photos && set.photos.front)

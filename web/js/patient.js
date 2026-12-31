@@ -324,16 +324,24 @@ function renderLimits() {
 
 async function main() {
   const params = new URLSearchParams(location.search);
-  const reportUrl = params.get('report') || 'data/report.json';
-
-  // The clinical view of this same report, not of the default one.
-  $('#clinicalLink').href = `index.html?report=${encodeURIComponent(reportUrl)}`;
 
   let samples = null;
   try {
     const response = await fetch('data/samples.json');
     if (response.ok) samples = await response.json();
-  } catch { /* no sample index: this is a published copy, or an intake report */ }
+  } catch { /* no sample index: a published copy with one report, or an intake */ }
+
+  // With no report asked for, fall back to the first sample rather than to
+  // data/report.json, which is a local scratch file and is not published. A
+  // visitor arriving at this page with no query string is the common case on
+  // a hosted copy, and it must not land on a 404.
+  const firstSample = samples && samples.sets && samples.sets.length
+    ? samples.sets[0].report
+    : 'data/report.json';
+  const reportUrl = params.get('report') || firstSample;
+
+  // The clinical view of this same report, not of the default one.
+  $('#clinicalLink').href = `index.html?report=${encodeURIComponent(reportUrl)}`;
 
   const [report, ontology] = await Promise.all([
     fetch(reportUrl).then((r) => {

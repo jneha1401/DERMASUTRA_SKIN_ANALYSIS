@@ -29,23 +29,30 @@ models/
 .env.*
 !.env.example
 
-# Generated reports.
+# Reports.
 #
-# Each of these is rebuilt by a single command, so they are build output, and
-# build output does not belong in a repository. They are also the only thing
-# here *derived* from the sample photographs, which are licensed "no
-# derivatives" - see samples/ATTRIBUTION.md. Both reasons point the same way:
-# the inputs are tracked, the things computed from them are not.
+# The six sample reports and their index ARE tracked, and that is a reversal of
+# what this file said before GitHub Pages existed for this project. The site is
+# static: there is no pipeline behind it to produce a report on demand, so
+# either the reports ship or the published page has nothing to render. They are
+# numbers and labels - no image is encoded in them - and the photographs they
+# were computed from are already in this repository under the dataset's
+# licence, so publishing the measurements reveals nothing the inputs do not.
 #
-#     python tools/build_demo_data.py --quick
+# Rebuild them with:  python tools/build_demo_data.py --quick
 #
+# What stays out is anything about a person who is not in samples/: a run of
+# your own photographs, and anything the questionnaire produced locally.
 *.report.json
 run_output/
 web/data/report.json
-web/data/report-*.json
-web/data/samples.json
+web/data/report-intake-*.json
 
 # samples/sets/ is deliberately NOT ignored. The photographs are redistributed
 # here unmodified, with credit, under the dataset's own licence; the terms and
 # what they do and do not allow are in samples/ATTRIBUTION.md. Read that before
 # reusing them for anything.
+
+# Local test builds of the Pages site.
+_site/
+_sitetest/

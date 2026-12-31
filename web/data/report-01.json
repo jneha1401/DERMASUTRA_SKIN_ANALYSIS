@@ -1,0 +1,5205 @@
+{
+  "schema": "dermasutra.skin_analysis_report",
+  "report_version": "1.0.0",
+  "ontology_version": "0.3.0",
+  "region_map_version": "0.1.0",
+  "data_status": "model_output",
+  "data_status_note": "Produced by the heuristic_v0 pipeline: classical colour and texture detectors, not trained models. Confidences are raw, uncalibrated scores comparable within this run only.",
+  "coordinate_space": "normalized_view",
+  "coordinate_space_note": "Bounding boxes are [x0, y0, x1, y1] as fractions of the source view's frame, origin top-left. They are not pixel values and not mesh coordinates.",
+  "assessment_date": "2026-12-31",
+  "subject_ref": "sample-01",
+  "pipeline": {
+    "face_landmarker": "mediapipe face_landmarker (face_landmarker.task)",
+    "detector": "heuristic_v0",
+    "segmenter": "heuristic_v0 (connected components and subregion masks)",
+    "note": "Classical colour and texture detectors. No trained lesion model is in this pipeline, and the labels it can reach are limited accordingly."
+  },
+  "views": [
+    {
+      "view_id": "front",
+      "label": "Frontal",
+      "present": true,
+      "image_ref": null,
+      "landmarks_found": true,
+      "pose_estimate": {
+        "yaw_deg": 1.0,
+        "pitch_deg": -3.7,
+        "roll_deg": -1.1
+      },
+      "quality": {
+        "status": "degraded",
+        "checks": {
+          "face_visibility": "pass",
+          "resolution": "pass",
+          "sharpness": "warn",
+          "exposure": "pass",
+          "lighting_uniformity": "pass",
+          "strong_shadows": "pass",
+          "occlusion": "pass",
+          "orientation_matches_requested_view": "pass",
+          "compression": "pass"
+        },
+        "messages": [
+          "Mild blur. Small lesions and fine vessels may have been missed."
+        ],
+        "measurements": {
+          "skin_pixels": 300133.0,
+          "face_width_px": 562.0,
+          "face_area_fraction": 0.3646,
+          "sharpness": 13.39,
+          "mean_lightness": 57.73,
+          "clipped_shadows": 0.0001,
+          "clipped_highlights": 0.0,
+          "lighting_ratio": 0.957,
+          "shadow_fraction": 0.1321,
+          "occlusion_fraction": 0.0,
+          "yaw_deg": 1.0,
+          "pitch_deg": -3.7,
+          "roll_deg": -1.1,
+          "blockiness": 0.4756
+        }
+      }
+    },
+    {
+      "view_id": "left_profile",
+      "label": "Left profile",
+      "present": true,
+      "image_ref": null,
+      "landmarks_found": true,
+      "pose_estimate": {
+        "yaw_deg": 90.0,
+        "pitch_deg": -8.7,
+        "roll_deg": 2.1
+      },
+      "quality": {
+        "status": "degraded",
+        "checks": {
+          "face_visibility": "pass",
+          "resolution": "pass",
+          "sharpness": "warn",
+          "exposure": "pass",
+          "lighting_uniformity": "pass",
+          "strong_shadows": "pass",
+          "occlusion": "pass",
+          "orientation_matches_requested_view": "pass",
+          "compression": "pass"
+        },
+        "messages": [
+          "Mild blur. Small lesions and fine vessels may have been missed."
+        ],
+        "measurements": {
+          "skin_pixels": 192258.0,
+          "face_width_px": 478.8,
+          "face_area_fraction": 0.2463,
+          "sharpness": 39.6,
+          "mean_lightness": 55.3,
+          "clipped_shadows": 0.0,
+          "clipped_highlights": 0.0001,
+          "lighting_ratio": 0.944,
+          "shadow_fraction": 0.1198,
+          "occlusion_fraction": 0.0,
+          "yaw_deg": 90.0,
+          "pitch_deg": -8.7,
+          "roll_deg": 2.1,
+          "blockiness": 0.4193
+        }
+      }
+    },
+    {
+      "view_id": "right_profile",
+      "label": "Right profile",
+      "present": true,
+      "image_ref": null,
+      "landmarks_found": true,
+      "pose_estimate": {
+        "yaw_deg": -60.0,
+        "pitch_deg": -13.3,
+        "roll_deg": 0.1
+      },
+      "quality": {
+        "status": "degraded",
+        "checks": {
+          "face_visibility": "pass",
+          "resolution": "pass",
+          "sharpness": "warn",
+          "exposure": "pass",
+          "lighting_uniformity": "pass",
+          "strong_shadows": "pass",
+          "occlusion": "pass",
+          "orientation_matches_requested_view": "pass",
+          "compression": "pass"
+        },
+        "messages": [
+          "Mild blur. Small lesions and fine vessels may have been missed.",
+          "The head is tilted down by about 13 degrees, so area estimates near the jawline are foreshortened."
+        ],
+        "measurements": {
+          "skin_pixels": 200825.0,
+          "face_width_px": 490.3,
+          "face_area_fraction": 0.2548,
+          "sharpness": 26.15,
+          "mean_lightness": 52.74,
+          "clipped_shadows": 0.0,
+          "clipped_highlights": 0.0003,
+          "lighting_ratio": 0.997,
+          "shadow_fraction": 0.1325,
+          "occlusion_fraction": 0.0,
+          "yaw_deg": -60.0,
+          "pitch_deg": -13.3,
+          "roll_deg": 0.1,
+          "blockiness": 0.4482
+        }
+      }
+    }
+  ],
+  "image_quality_overall": {
+    "status": "usable_with_limitations",
+    "blocking_issues": [],
+    "warnings": [
+      "3 of 3 views are degraded (frontal, left profile, right profile).",
+      "Frontal: Mild blur. Small lesions and fine vessels may have been missed.",
+      "Left profile: Mild blur. Small lesions and fine vessels may have been missed.",
+      "Right profile: Mild blur. Small lesions and fine vessels may have been missed.",
+      "Right profile: The head is tilted down by about 13 degrees, so area estimates near the jawline are foreshortened.",
+      "Pustules, nodules and cyst-like lesions are not reported: elevation and contents cannot be measured from an RGB photograph, and a pustule's bright centre is the same signal as glare on oily skin.",
+      "Scars are not reported: separating an atrophic scar from an enlarged pore needs oblique lighting that these captures do not control for.",
+      "No pigmented lesion is screened for malignancy. This prototype must not be used for that.",
+      "Lesions smaller than about 1% of face width are below the detector's resolution at a typical capture distance, so a count of very small lesions is a floor, not a total.",
+      "Regional findings mark where a face is most affected, not everywhere it is affected: each one has to stand out from the rest of the same face to be reported.",
+      "A single follicular opening is at or below the resolution of a normal photograph, so follicular prominence is reported as a density over an area and never as a count.",
+      "A surface vessel is finer than one pixel at a typical capture. What is measured is a fine red line, which a crease or a stray hair can also produce.",
+      "Skin that the camera sees edge-on is measured but not placed: a view contributes a finding only where it sees the surface squarely enough for the measurement to mean something.",
+      "Hair is removed before anything is measured - a fringe, a brow and a beard otherwise read as fields of dark marks - and the skin under and immediately around it goes with it. Those areas are not assessed rather than assessed as clear. Where hair can fall or grow, a genuinely dark patch can be taken for hair and dropped; on the cheeks, nose and around the eyes, where that trade would cost more than it is worth, the question is never asked."
+    ]
+  },
+  "descriptions": [
+    {
+      "key": "gpt-oss-120b",
+      "display_name": "GPT-OSS 120B",
+      "provider": "Groq",
+      "model": "openai/gpt-oss-120b",
+      "used": true,
+      "summary": "The photos are usable but have mild blur in all three views and the right‑profile image is tilted down about 13°, which shortens the jawline area. Because of the blur and the limited lighting, the system reports low confidence for most of the visible findings.  \n\nYou have a visible finding of diffuse erythema on the central chin and jaw (moderate appearance) and on the left lower eyelid (minimal appearance). Similar diffuse redness is also seen across the nose (moderate to marked) and across the glabella/brow area (marked). The appearance is consistent with erythema, though a single photograph cannot tell whether the redness is fixed or a transient flush, and the confidence is low.  \n\nThere are visible findings of uneven surface texture that cover the central forehead, the glabella, both nasolabial folds and much of the nose; the texture is marked in these areas. Enlarged follicular openings are noted in the nasolabial folds and at the right mouth corner, but the severity could not be assessed. An open‑comedone‑like lesion is seen on the left chin (minimal appearance), and a diffuse sebum‑related shine is present on the nasal bridge.  \n\nPigmented macules of minimal severity are identified on the chin/jaw (5 spots), forehead (1 spot), nose (8 spots), cheeks (7 spots), periorbital lower eyelids (2 spots) and the eyebrows (2 spots). You also have several lighter‑appearing marks of undetermined origin on the chin/jaw (5), forehead (1), and cheeks (4). A diffuse melasma‑like pigmentation (moderate appearance) and uneven pigmentation (moderate appearance) are visible on the nose. The photograph cannot distinguish the exact cause of these pigmentary changes, and the confidence for these findings is low.",
+      "note": "Written by GPT-OSS 120B on Groq from the structured findings alone. It received no photographs and no identifiers, and it could not add, remove or re-score any finding. The findings and the mapped questionnaire fields were sent to that provider, so they left this device.",
+      "elapsed_s": 1.91
+    }
+  ],
+  "patient_summary": {
+    "key": "gpt-oss-120b",
+    "display_name": "GPT-OSS 120B",
+    "provider": "Groq",
+    "model": "openai/gpt-oss-120b",
+    "used": true,
+    "sections": [
+      {
+        "heading": "Your Skin, At a Glance",
+        "body": "You came in with a combination complexion that sometimes reacts to new or strong products, and you’re mainly concerned about acne, lingering marks, and occasional redness and flaking. The photo analysis hints at moderate inflammation, uneven pigment and texture changes across the T‑zone and chin area, which aligns with the breakouts you described. Even with the uncertainties in the images, it’s clear your skin is responding to its environment, and that gives us a solid starting point for care."
+      },
+      {
+        "heading": "Your Skin Type & How It Behaves",
+        "body": "Skin Type: Combination\n\nYour skin tends to be oily in the forehead, nose and chin while feeling drier on the cheeks and elsewhere. This mix often leads to a fluctuating feel throughout the day, with shine in the T‑zone and occasional tightness in the drier zones.\n\n- Prone to clogged pores and occasional breakouts in the oily zones\n- Can develop dry patches or flaking where moisture is lower\n- Sensitive to harsh or overly stripping ingredients\n- Shows texture variations such as uneven surface or enlarged follicular openings\n- May exhibit post‑inflammatory marks after lesions heal\n\nLiving in a hot, humid climate with urban pollution and indoor air‑conditioning further encourages oil production while also drying out the less oily areas."
+      },
+      {
+        "heading": "Skin Sensitivity Pattern",
+        "body": "Sensitivity Level: Sometimes reactive\n\nYour skin reacts intermittently, especially when you introduce new products or strong exfoliating acids. The occasional stinging you felt with a potent serum matches the photo’s faint signs of irritation.\n\n- New or potent actives, especially exfoliating acids\n- Strong fragrances or preservatives in products\n- Environmental stressors like heat, humidity, and pollution\n- Frequent cleansing that strips natural oils\n- Rapid temperature changes from air‑conditioning"
+      },
+      {
+        "heading": "Skin Concern Signals & Patterns",
+        "body": "_Key concerns detected:_\n- Inflamed pimples and breakouts on cheeks, jawline and chin\n- Post‑inflammatory marks and uneven pigmentation across the chin, forehead and nose area\n- Diffuse redness and erythema that appears faint but widespread\n- Uneven surface texture and noticeable enlarged pores\n- Localized sebum‑related shine on the nasal bridge\n\n_Why these are connected:_\nThe combination of excess oil in the T‑zone and occasional barrier disruption creates an environment where inflammation can flare, leading to breakouts. When lesions heal, the compromised barrier often leaves behind red or pigmented marks, and the texture can become uneven as pores enlarge.\n\n_What may be amplifying this:_\n- Hot, humid weather encouraging oil production\n- Urban air pollution and indoor air‑conditioning drying out skin\n- Occasional use of strong exfoliating serum causing stinging\n- Moderate stress levels and slightly short sleep duration\n- Frequent exposure to sunlight despite daily sunscreen use"
+      },
+      {
+        "heading": "What Your Skin Needs Right Now",
+        "body": "- Balanced hydration across both oily and dry zones\n- Strengthening of the skin barrier to reduce reactivity\n- Gentle oil‑control in the T‑zone without stripping\n- Soothing anti‑inflammatory support for redness\n- Even‑pigment assistance to fade post‑inflammatory marks\n- Texture‑smoothing care for enlarged pores and uneven surface\n- Ongoing broad‑spectrum sun protection"
+      },
+      {
+        "heading": "Your Current Routine Assessment",
+        "body": "_What's working:_\n- A gentle cleanser that helps remove excess oil without harsh stripping\n- A moisturizer that provides some baseline hydration\n- Daily sunscreen that offers protection against UV‑induced pigment changes\n\n_Where the gaps are:_\n- The serum treatment appears to be too strong, causing stinging and possible irritation\n- No dedicated barrier‑supporting product to calm occasional reactivity\n- Lack of a targeted pigment‑evening component for post‑inflammatory marks\n- No specific oil‑control or pore‑refining step for the T‑zone"
+      },
+      {
+        "heading": "Final Note",
+        "body": "Your skin is showing clear signs of reacting to both internal and external stressors, but the foundation you’ve built with gentle cleansing, moisturizing and sunscreen is solid. By focusing on soothing, barrier‑supportive care and addressing pigment and texture gently, you’ll give your skin the tools it needs to calm down and look more even."
+      }
+    ],
+    "note": "Written by GPT-OSS 120B on Groq from the findings and the questionnaire answers. It received no photographs and no identifiers, and it could not add, remove or re-score any finding. Skin type, sensitivity level and what is missing from the routine were worked out by this project, not by the model. The findings and answers went to that provider, so they left this device.",
+    "elapsed_s": 3.13
+  },
+  "vision_review": null,
+  "questionnaire_context": {
+    "source": "existing_questionnaire",
+    "source_note": "Read-only. Field names are the existing questionnaire's own; no question was added, reworded or re-scored for this page.",
+    "completed": true,
+    "respondent_label": null,
+    "mapped": [
+      {
+        "field": "primaryConcern",
+        "value": "acne_breakouts",
+        "relevance": "Names the concern the user came with. Does not confirm any visual finding."
+      },
+      {
+        "field": "currentConcerns",
+        "value": [
+          "acne_breakouts",
+          "post_acne_marks",
+          "pigmentation_dark_spots"
+        ],
+        "relevance": "What the user is worried about. Compared against the detected findings, never substituted for them."
+      },
+      {
+        "field": "acneTypes",
+        "value": [
+          "inflamed_pimples"
+        ],
+        "relevance": "User-reported lesion types. Kept apart from the morphology the images support."
+      },
+      {
+        "field": "acneLocation",
+        "value": [
+          "cheeks",
+          "jawline_chin"
+        ],
+        "relevance": "User-reported distribution. Compared against the detected distribution."
+      },
+      {
+        "field": "acneSeverity",
+        "value": "moderate",
+        "relevance": "User-reported severity, kept separate from the lesion-count estimate."
+      },
+      {
+        "field": "currentSymptoms",
+        "value": [
+          "redness",
+          "flaking"
+        ],
+        "relevance": "Symptoms cannot be seen in a photograph. Reported as context only."
+      },
+      {
+        "field": "skinReactivity",
+        "value": "sometimes_reacts",
+        "relevance": "Raises irritant and contact reactions among the differentials."
+      },
+      {
+        "field": "skincareTriggers",
+        "value": [
+          "new_products",
+          "exfoliating_acids"
+        ],
+        "relevance": "Possible contributors to redness and scaling."
+      },
+      {
+        "field": "productsReactedTo",
+        "value": "A strong exfoliating serum caused stinging.",
+        "relevance": "A past reaction, in the user's own words."
+      },
+      {
+        "field": "feelAfterCleansing",
+        "value": "oily_t_zone",
+        "relevance": "Context for surface shine and dryness observations."
+      },
+      {
+        "field": "skinFeelAsDayProgresses",
+        "value": "oily_and_dry",
+        "relevance": "Context for surface shine and dryness observations."
+      },
+      {
+        "field": "sunscreenUsage",
+        "value": "daily_once",
+        "relevance": "Relevant to pigmentation persistence."
+      },
+      {
+        "field": "outdoorExposure",
+        "value": "30_to_90_minutes",
+        "relevance": "Relevant to sun-associated pigmentation."
+      },
+      {
+        "field": "climate",
+        "value": "hot_humid",
+        "relevance": "Context for sebum-related shine and dryness."
+      },
+      {
+        "field": "environment",
+        "value": [
+          "urban_pollution",
+          "air_conditioned"
+        ],
+        "relevance": "Environmental context for irritation and dryness."
+      },
+      {
+        "field": "pregnancyStatus",
+        "value": "no",
+        "relevance": "Relevant to pigmentation patterns, and to what a clinician may advise."
+      },
+      {
+        "field": "stressLevel",
+        "value": "moderate",
+        "relevance": "User-reported context."
+      },
+      {
+        "field": "sleepHours",
+        "value": "6_to_7",
+        "relevance": "User-reported context."
+      },
+      {
+        "field": "ageGroup",
+        "value": "26_35",
+        "relevance": "Context for pigmentation and texture findings."
+      }
+    ],
+    "lifestyle": [
+      {
+        "field": "productCategories",
+        "value": [
+          "cleanser",
+          "moisturizer",
+          "sunscreen",
+          "serum_treatment"
+        ],
+        "relevance": "What the person already uses. The routine assessment is written against this."
+      },
+      {
+        "field": "currentProductNames",
+        "value": "Gentle cleanser and SPF 50 sunscreen",
+        "relevance": "Products the person named, in their own words."
+      },
+      {
+        "field": "productBudgetRange",
+        "value": "500_to_1000",
+        "relevance": "What a realistic suggestion has to fit inside."
+      },
+      {
+        "field": "skincareBarriers",
+        "value": [
+          "overwhelmed_by_skincare_choices"
+        ],
+        "relevance": "What has got in the way before, which a plan has to survive."
+      },
+      {
+        "field": "primaryGoals",
+        "value": "Understand what my skin needs right now\nGet help with a specific skin concern",
+        "relevance": "What the person said they want out of this, in their own words."
+      },
+      {
+        "field": "waterIntake",
+        "value": "3–4 bottles",
+        "relevance": "Self-reported, and the summary says so rather than treating it as measured."
+      },
+      {
+        "field": "travelSkinChanges",
+        "value": "more_dry",
+        "relevance": "The person's own account of how travel changes their skin."
+      }
+    ],
+    "missing": [
+      {
+        "field": "existingSkinConditions",
+        "reason": "answered ['none']; carries no information for a visual assessment"
+      },
+      {
+        "field": "medications",
+        "reason": "answered ['none']; carries no information for a visual assessment"
+      },
+      {
+        "field": "healthConditions",
+        "reason": "answered ['none']; carries no information for a visual assessment"
+      },
+      {
+        "field": "topicalSteroidUse",
+        "reason": "not asked by the existing questionnaire; limits assessment of perioral patterns"
+      },
+      {
+        "field": "symptomDuration",
+        "reason": "not asked; mark age and resolution cannot be estimated"
+      },
+      {
+        "field": "recentSunExposure",
+        "reason": "not asked; recent exposure changes apparent pigmentation"
+      },
+      {
+        "field": "email, location, name, phoneNumber, referralSource",
+        "reason": "identifying answer, deliberately not carried into the report"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F001",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "central_chin",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.774,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.4791666666666667,
+            0.87734375,
+            0.5552083333333333,
+            0.9046875
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.328,
+        "segmentation": 0.262,
+        "classification": 0.39,
+        "localization": 0.9,
+        "cross_view": null,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 77% of the subregion affected",
+          "redness 4.6 a* units above the face median",
+          "stepped down: the elevation is small enough to be white balance",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F002",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "central_chin",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 2,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.475,
+            0.8734375,
+            0.48125,
+            0.8765625
+          ]
+        },
+        {
+          "view_id": "front",
+          "box": [
+            0.5208333333333334,
+            0.8796875,
+            0.5270833333333333,
+            0.88359375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.0463,
+          "v": 0.0623,
+          "diameter": 0.0108,
+          "view_id": "front",
+          "visibility": 0.999
+        },
+        {
+          "u": -0.0748,
+          "v": 0.0725,
+          "diameter": 0.0108,
+          "view_id": "front",
+          "visibility": 0.994
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.381,
+        "segmentation": 0.323,
+        "classification": 0.255,
+        "localization": 0.394,
+        "cross_view": null,
+        "projection": 0.394
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F003",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "central_chin",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.51875,
+            0.90078125,
+            0.5270833333333333,
+            0.9046875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.0444,
+          "v": 0.0281,
+          "diameter": 0.0144,
+          "view_id": "front",
+          "visibility": 0.999
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.315,
+        "segmentation": 0.268,
+        "classification": 0.375,
+        "localization": 0.869,
+        "cross_view": null,
+        "projection": 0.869
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 4.7",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F004",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "forehead",
+      "subregion_id": "central_forehead",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.45625,
+            0.37578125,
+            0.48125,
+            0.39453125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.0991,
+          "v": 0.8597,
+          "diameter": 0.0431,
+          "view_id": "front",
+          "visibility": 0.99
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.502,
+        "segmentation": 0.427,
+        "classification": 0.255,
+        "localization": 0.623,
+        "cross_view": null,
+        "projection": 0.623
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F005",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "forehead",
+      "subregion_id": "central_forehead",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.465625,
+            0.39765625,
+            0.5020833333333333,
+            0.42734375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.0476,
+          "v": 0.8197,
+          "diameter": 0.0593,
+          "view_id": "front",
+          "visibility": 0.997
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.488,
+        "segmentation": 0.415,
+        "classification": 0.375,
+        "localization": 0.69,
+        "cross_view": null,
+        "projection": 0.69
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 9.0",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F006",
+      "ontology_id": "uneven_surface_texture",
+      "display_name": "Uneven surface texture",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "forehead",
+      "subregion_id": "central_forehead",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 1.0,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.4510416666666667,
+            0.37578125,
+            0.5020833333333333,
+            0.43046875
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.605,
+        "segmentation": 0.423,
+        "classification": 0.27,
+        "localization": 0.9,
+        "cross_view": null,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 100% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking",
+        "primaryConcern is acne_breakouts"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "closed_comedone_like",
+          "note": "Small, skin-coloured, dome-shaped bumps in a sebaceous zone would favour this."
+        },
+        {
+          "ontology_id": "folliculitis_like_pattern",
+          "note": "Bumps centred on follicles, some with a rim of redness."
+        },
+        {
+          "ontology_id": "enlarged_pores",
+          "note": "Openings rather than raised bumps, at the same follicular spacing."
+        },
+        {
+          "ontology_id": "surface_scaling",
+          "note": "Fine pale flakes lifting from the surface, and a history of dryness."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Powder, product residue and sharpening artefact all raise the same measurement."
+        }
+      ],
+      "limitations": [
+        "Says that the surface is not smooth, and nothing about why. A photograph lit from the front records a bump and a flake and a rough patch as the same small change in shading; telling them apart needs light from the side or a look in person. Elevation is not measured.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F007",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "columella",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5020833333333333,
+            0.68203125,
+            0.5072916666666667,
+            0.6875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.0041,
+          "v": 0.3789,
+          "diameter": 0.0126,
+          "view_id": "front",
+          "visibility": 1.0
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.771,
+        "segmentation": 0.655,
+        "classification": 0.375,
+        "localization": 0.955,
+        "cross_view": null,
+        "projection": 0.955
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 53.7",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F008",
+      "ontology_id": "uneven_surface_texture",
+      "display_name": "Uneven surface texture",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "glabella",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 1.0,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.47708333333333336,
+            0.4046875,
+            0.5020833333333333,
+            0.44921875
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.64,
+        "segmentation": 0.448,
+        "classification": 0.27,
+        "localization": 0.9,
+        "cross_view": null,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 100% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking",
+        "primaryConcern is acne_breakouts"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "closed_comedone_like",
+          "note": "Small, skin-coloured, dome-shaped bumps in a sebaceous zone would favour this."
+        },
+        {
+          "ontology_id": "folliculitis_like_pattern",
+          "note": "Bumps centred on follicles, some with a rim of redness."
+        },
+        {
+          "ontology_id": "enlarged_pores",
+          "note": "Openings rather than raised bumps, at the same follicular spacing."
+        },
+        {
+          "ontology_id": "surface_scaling",
+          "note": "Fine pale flakes lifting from the surface, and a history of dryness."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Powder, product residue and sharpening artefact all raise the same measurement."
+        }
+      ],
+      "limitations": [
+        "Says that the surface is not smooth, and nothing about why. A photograph lit from the front records a bump and a flake and a rough patch as the same small change in shading; telling them apart needs light from the side or a look in person. Elevation is not measured.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Seen only in the front view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F009",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_central_cheek",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.6635416666666667,
+            0.6296875,
+            0.6729166666666667,
+            0.6390625
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.4522,
+          "v": 0.4599,
+          "diameter": 0.0216,
+          "view_id": "front",
+          "visibility": 0.86
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.369,
+        "segmentation": 0.313,
+        "classification": 0.255,
+        "localization": 0.41,
+        "cross_view": 0.25,
+        "projection": 0.41
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F010",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_central_cheek",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.7104166666666667,
+            0.646875,
+            0.71875,
+            0.6515625
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.6019,
+          "v": 0.4364,
+          "diameter": 0.0144,
+          "view_id": "front",
+          "visibility": 0.753
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.315,
+        "segmentation": 0.268,
+        "classification": 0.375,
+        "localization": 0.472,
+        "cross_view": 0.25,
+        "projection": 0.472
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 4.7",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F011",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "left_chin",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.571875,
+            0.8640625,
+            0.5822916666666667,
+            0.87109375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.1891,
+          "v": 0.0842,
+          "diameter": 0.018,
+          "view_id": "front",
+          "visibility": 0.977
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.369,
+        "segmentation": 0.313,
+        "classification": 0.255,
+        "localization": 0.464,
+        "cross_view": 0.25,
+        "projection": 0.464
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F012",
+      "ontology_id": "open_comedone_like",
+      "display_name": "Open-comedone-like lesion",
+      "finding_type": "visual_morphology",
+      "category_id": "acne",
+      "morphology_id": "comedone",
+      "possible_condition_ids": [
+        "acne_vulgaris_pattern"
+      ],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "left_chin",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.6104166666666667,
+            0.86875,
+            0.6166666666666667,
+            0.8734375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.2901,
+          "v": 0.0791,
+          "diameter": 0.0108,
+          "view_id": "front",
+          "visibility": 0.944
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.323,
+        "segmentation": 0.275,
+        "classification": 0.315,
+        "localization": 0.648,
+        "cross_view": 0.25,
+        "projection": 0.648
+      },
+      "severity": {
+        "scale_id": "acne_lesion_count_v0",
+        "label": "minimal",
+        "basis": [
+          "1 lesions in this subregion",
+          "1 affected subregions in total"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "primaryConcern is acne_breakouts",
+        "acneSeverity reported as moderate",
+        "acneLocation includes jawline_chin"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "enlarged_pores",
+          "note": "Sebaceous filaments in alar and nasal skin read as open comedones at this resolution."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Any small dark speck — debris, a hair follicle in shadow — looks the same."
+        }
+      ],
+      "limitations": [
+        "Hard to separate from normal sebaceous filaments at consumer camera resolution.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F013",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "left_eyebrow_region",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.478125,
+            0.4109375,
+            0.55,
+            0.43359375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 1.0199,
+          "v": 0.9207,
+          "diameter": 0.0536,
+          "view_id": "left_profile",
+          "visibility": 0.948
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.652,
+        "segmentation": 0.555,
+        "classification": 0.375,
+        "localization": 0.287,
+        "cross_view": null,
+        "projection": 0.287
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 16.8",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Seen only in the left profile view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F014",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_lower_cheek",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.6322916666666667,
+            0.721875,
+            0.659375,
+            0.7328125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.3854,
+          "v": 0.3106,
+          "diameter": 0.0467,
+          "view_id": "front",
+          "visibility": 0.899
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.349,
+        "segmentation": 0.296,
+        "classification": 0.375,
+        "localization": 0.125,
+        "cross_view": 0.25,
+        "projection": 0.125
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 5.4",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F015",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "left_lower_eyelid",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.281,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.6270833333333333,
+            0.503125,
+            0.6666666666666666,
+            0.51171875
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.323,
+        "segmentation": 0.259,
+        "classification": 0.39,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "minimal",
+        "basis": [
+          "about 28% of the subregion affected",
+          "redness 4.5 a* units above the face median",
+          "stepped down: the elevation is small enough to be white balance",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F016",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "left_lower_eyelid",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.425,
+            0.55546875,
+            0.49895833333333334,
+            0.5859375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.9541,
+          "v": 0.616,
+          "diameter": 0.036,
+          "view_id": "left_profile",
+          "visibility": 0.919
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.633,
+        "segmentation": 0.538,
+        "classification": 0.375,
+        "localization": 0.483,
+        "cross_view": 0.25,
+        "projection": 0.483
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 15.4",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F017",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_malar",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.5635416666666667,
+            0.5,
+            0.621875,
+            0.54375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 1.1201,
+          "v": 0.7137,
+          "diameter": 0.0368,
+          "view_id": "left_profile",
+          "visibility": 0.98
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.658,
+        "segmentation": 0.559,
+        "classification": 0.375,
+        "localization": 0.181,
+        "cross_view": 0.25,
+        "projection": 0.181
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 17.2",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F018",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "left_nasal_ala",
+      "source_views": [
+        "front",
+        "left_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.503,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.584375,
+            0.6640625,
+            0.6041666666666666,
+            0.68046875
+          ]
+        },
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.325,
+            0.6421875,
+            0.4197916666666667,
+            0.71328125
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.462,
+        "segmentation": 0.369,
+        "classification": 0.39,
+        "localization": 0.9,
+        "cross_view": 0.74,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 50% of the subregion affected",
+          "redness 5.9 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it."
+      ]
+    },
+    {
+      "finding_id": "F019",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "left_nasal_ala",
+      "source_views": [
+        "front",
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.584375,
+            0.6640625,
+            0.6041666666666666,
+            0.68046875
+          ]
+        },
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.31875,
+            0.64140625,
+            0.390625,
+            0.70859375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.2365,
+          "v": 0.399,
+          "diameter": 0.0324,
+          "view_id": "front",
+          "visibility": 0.963
+        },
+        {
+          "u": 0.7833,
+          "v": 0.4088,
+          "diameter": 0.0553,
+          "view_id": "left_profile",
+          "visibility": 0.817
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.741,
+        "segmentation": 0.63,
+        "classification": 0.375,
+        "localization": 0.931,
+        "cross_view": 0.9,
+        "projection": 0.931
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 23.9",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here."
+      ]
+    },
+    {
+      "finding_id": "F020",
+      "ontology_id": "uneven_pigmentation",
+      "display_name": "Uneven pigmentation",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "left_nasal_ala",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.326,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.325,
+            0.6421875,
+            0.4197916666666667,
+            0.71328125
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.314,
+        "segmentation": 0.22,
+        "classification": 0.3,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "moderate",
+        "basis": [
+          "about 33% of the subregion affected",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "A confluent, symmetric patch would favour this."
+        },
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "Discrete marks at prior lesion sites would favour this."
+        }
+      ],
+      "limitations": [
+        "Highly sensitive to lighting uniformity, which this prototype measures but cannot correct.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F021",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "left_nasal_sidewall",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.638,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.33645833333333336,
+            0.61171875,
+            0.4375,
+            0.6875
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.432,
+        "segmentation": 0.346,
+        "classification": 0.39,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 64% of the subregion affected",
+          "redness 6.9 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F022",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "left_nasal_sidewall",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.625,
+            0.64765625,
+            0.6322916666666667,
+            0.6515625
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.3341,
+          "v": 0.4355,
+          "diameter": 0.0126,
+          "view_id": "front",
+          "visibility": 0.925
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.359,
+        "segmentation": 0.305,
+        "classification": 0.255,
+        "localization": 0.276,
+        "cross_view": 0.25,
+        "projection": 0.276
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F023",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "left_nasal_sidewall",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.37604166666666666,
+            0.59765625,
+            0.415625,
+            0.65078125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.8559,
+          "v": 0.5136,
+          "diameter": 0.046,
+          "view_id": "left_profile",
+          "visibility": 0.865
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.519,
+        "segmentation": 0.441,
+        "classification": 0.375,
+        "localization": 0.487,
+        "cross_view": 0.25,
+        "projection": 0.487
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 10.0",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F024",
+      "ontology_id": "enlarged_pores",
+      "display_name": "Enlarged follicular openings",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nasolabial",
+      "subregion_id": "left_nasolabial_fold",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.049,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5822916666666667,
+            0.7015625,
+            0.6354166666666666,
+            0.740625
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.251,
+        "segmentation": 0.151,
+        "classification": 0.225,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "unable_to_assess",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "open_comedone_like",
+          "note": "A dark plug in the opening, rather than only the opening, would favour this."
+        },
+        {
+          "ontology_id": "sebum_shine",
+          "note": "Oily skin exaggerates the shadow in every opening."
+        }
+      ],
+      "limitations": [
+        "Apparent pore size depends strongly on resolution, sharpening and sebum.",
+        "A density over an area, not a count. One opening is at or below the resolution of a normal photograph.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F025",
+      "ontology_id": "uneven_surface_texture",
+      "display_name": "Uneven surface texture",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "nasolabial",
+      "subregion_id": "left_nasolabial_fold",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.977,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5822916666666667,
+            0.7015625,
+            0.6354166666666666,
+            0.740625
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.598,
+        "segmentation": 0.419,
+        "classification": 0.27,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 98% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking",
+        "primaryConcern is acne_breakouts"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "closed_comedone_like",
+          "note": "Small, skin-coloured, dome-shaped bumps in a sebaceous zone would favour this."
+        },
+        {
+          "ontology_id": "folliculitis_like_pattern",
+          "note": "Bumps centred on follicles, some with a rim of redness."
+        },
+        {
+          "ontology_id": "enlarged_pores",
+          "note": "Openings rather than raised bumps, at the same follicular spacing."
+        },
+        {
+          "ontology_id": "surface_scaling",
+          "note": "Fine pale flakes lifting from the surface, and a history of dryness."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Powder, product residue and sharpening artefact all raise the same measurement."
+        }
+      ],
+      "limitations": [
+        "Says that the surface is not smooth, and nothing about why. A photograph lit from the front records a bump and a flake and a rough patch as the same small change in shading; telling them apart needs light from the side or a look in person. Elevation is not measured.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F026",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "left_upper_cheek",
+      "source_views": [
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.4864583333333333,
+            0.615625,
+            0.4979166666666667,
+            0.62421875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.987,
+          "v": 0.5155,
+          "diameter": 0.0092,
+          "view_id": "left_profile",
+          "visibility": 0.934
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.633,
+        "segmentation": 0.538,
+        "classification": 0.255,
+        "localization": 0.855,
+        "cross_view": 0.25,
+        "projection": 0.855
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F027",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "nasal_bridge",
+      "source_views": [
+        "front",
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 2,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.4864583333333333,
+            0.459375,
+            0.5010416666666667,
+            0.47890625
+          ]
+        },
+        {
+          "view_id": "front",
+          "box": [
+            0.48854166666666665,
+            0.48359375,
+            0.50625,
+            0.49765625
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6166666666666667,
+            0.48984375,
+            0.6208333333333333,
+            0.49921875
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6604166666666667,
+            0.5,
+            0.665625,
+            0.50625
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.0239,
+          "v": 0.6897,
+          "diameter": 0.0324,
+          "view_id": "front",
+          "visibility": 0.999
+        },
+        {
+          "u": -0.0324,
+          "v": 0.7268,
+          "diameter": 0.0449,
+          "view_id": "front",
+          "visibility": 0.998
+        },
+        {
+          "u": -0.3765,
+          "v": 0.6842,
+          "diameter": 0.0135,
+          "view_id": "right_profile",
+          "visibility": 0.832
+        },
+        {
+          "u": -0.285,
+          "v": 0.6672,
+          "diameter": 0.009,
+          "view_id": "right_profile",
+          "visibility": 0.766
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.404,
+        "segmentation": 0.343,
+        "classification": 0.255,
+        "localization": 0.558,
+        "cross_view": 0.9,
+        "projection": 0.558
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (left profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F028",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "nasal_bridge",
+      "source_views": [
+        "left_profile",
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 2,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.3333333333333333,
+            0.50234375,
+            0.3614583333333333,
+            0.546875
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.609375,
+            0.4578125,
+            0.6416666666666667,
+            0.47734375
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6791666666666667,
+            0.50390625,
+            0.6989583333333333,
+            0.5234375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.3644,
+          "v": 0.7437,
+          "diameter": 0.0147,
+          "view_id": "right_profile",
+          "visibility": 0.824
+        },
+        {
+          "u": 0.7865,
+          "v": 0.7089,
+          "diameter": 0.0444,
+          "view_id": "left_profile",
+          "visibility": 0.82
+        },
+        {
+          "u": -0.2237,
+          "v": 0.6493,
+          "diameter": 0.0225,
+          "view_id": "right_profile",
+          "visibility": 0.715
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.618,
+        "segmentation": 0.525,
+        "classification": 0.375,
+        "localization": 0.584,
+        "cross_view": 0.7,
+        "projection": 0.584
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "2 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 13.4",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F029",
+      "ontology_id": "post_inflammatory_erythema",
+      "display_name": "Post-inflammatory-erythema-like mark",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "nasal_bridge",
+      "source_views": [
+        "front",
+        "left_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.45729166666666665,
+            0.4984375,
+            0.46770833333333334,
+            0.5140625
+          ]
+        },
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.35,
+            0.53203125,
+            0.36041666666666666,
+            0.5375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.1183,
+          "v": 0.6677,
+          "diameter": 0.036,
+          "view_id": "front",
+          "visibility": 0.987
+        },
+        {
+          "u": 0.7951,
+          "v": 0.6914,
+          "diameter": 0.0084,
+          "view_id": "left_profile",
+          "visibility": 0.826
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.32,
+        "segmentation": 0.272,
+        "classification": 0.285,
+        "localization": 0.533,
+        "cross_view": 0.9,
+        "projection": 0.533
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "not_assessed",
+        "basis": [
+          "no area was measurable"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "diffuse_erythema",
+          "note": "Redness without a discrete border is reported separately."
+        },
+        {
+          "ontology_id": "telangiectasia_like",
+          "note": "Redness that resolves into fine lines rather than a spot is reported separately."
+        }
+      ],
+      "limitations": [
+        "Harder to detect reliably in deeper skin tones, where it often reads as dark rather than red.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F030",
+      "ontology_id": "sebum_shine",
+      "display_name": "Sebum-related surface shine",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "nasal_bridge",
+      "source_views": [
+        "left_profile",
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.405,
+      "bounding_boxes": [
+        {
+          "view_id": "left_profile",
+          "box": [
+            0.315625,
+            0.54296875,
+            0.3416666666666667,
+            0.5765625
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6208333333333333,
+            0.4703125,
+            0.6625,
+            0.51328125
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.501,
+        "segmentation": 0.426,
+        "classification": 0.375,
+        "localization": 0.92,
+        "cross_view": 0.765,
+        "projection": 0.92
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "feelAfterCleansing is oily_t_zone",
+        "climate is hot_humid"
+      ],
+      "differentials": [],
+      "limitations": [
+        "Shine and reflected light are the same signal; this is reported as an observation about the photograph, not a measurement of sebum.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F031",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "nasal_tip",
+      "source_views": [
+        "front",
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.702,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.4864583333333333,
+            0.6328125,
+            0.5208333333333334,
+            0.67109375
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6583333333333333,
+            0.55234375,
+            0.7020833333333333,
+            0.6078125
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.357,
+        "segmentation": 0.286,
+        "classification": 0.39,
+        "localization": 0.9,
+        "cross_view": 0.735,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 70% of the subregion affected",
+          "redness 4.9 a* units above the face median",
+          "stepped down: the elevation is small enough to be white balance",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it."
+      ]
+    },
+    {
+      "finding_id": "F032",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "nasal_tip",
+      "source_views": [
+        "front",
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 2,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.5041666666666667,
+            0.621875,
+            0.515625,
+            0.62890625
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6729166666666667,
+            0.52265625,
+            0.6875,
+            0.5375
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.6583333333333333,
+            0.5625,
+            0.68125,
+            0.56953125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": 0.0103,
+          "v": 0.4747,
+          "diameter": 0.0198,
+          "view_id": "front",
+          "visibility": 1.0
+        },
+        {
+          "u": -0.2707,
+          "v": 0.5403,
+          "diameter": 0.0248,
+          "view_id": "right_profile",
+          "visibility": 0.754
+        },
+        {
+          "u": -0.2469,
+          "v": 0.6117,
+          "diameter": 0.0214,
+          "view_id": "right_profile",
+          "visibility": 0.735
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.404,
+        "segmentation": 0.344,
+        "classification": 0.255,
+        "localization": 0.239,
+        "cross_view": 0.7,
+        "projection": 0.239
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here."
+      ]
+    },
+    {
+      "finding_id": "F033",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "nasal_tip",
+      "source_views": [
+        "front",
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.4864583333333333,
+            0.64140625,
+            0.5208333333333334,
+            0.6703125
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.665625,
+            0.58359375,
+            0.7020833333333333,
+            0.6078125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.0057,
+          "v": 0.4254,
+          "diameter": 0.0539,
+          "view_id": "front",
+          "visibility": 1.0
+        },
+        {
+          "u": -0.2348,
+          "v": 0.4814,
+          "diameter": 0.0361,
+          "view_id": "right_profile",
+          "visibility": 0.725
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.701,
+        "segmentation": 0.595,
+        "classification": 0.375,
+        "localization": 0.99,
+        "cross_view": 0.9,
+        "projection": 0.99
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 16.4",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here."
+      ]
+    },
+    {
+      "finding_id": "F034",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "right_central_cheek",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.35208333333333336,
+            0.66796875,
+            0.36875,
+            0.67421875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.4059,
+          "v": 0.4005,
+          "diameter": 0.0288,
+          "view_id": "front",
+          "visibility": 0.871
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.359,
+        "segmentation": 0.305,
+        "classification": 0.255,
+        "localization": 0.128,
+        "cross_view": 0.25,
+        "projection": 0.128
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F035",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "right_central_cheek",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.440625,
+            0.63125,
+            0.45208333333333334,
+            0.6390625
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.6901,
+          "v": 0.4005,
+          "diameter": 0.0124,
+          "view_id": "right_profile",
+          "visibility": 0.979
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.355,
+        "segmentation": 0.302,
+        "classification": 0.375,
+        "localization": 0.662,
+        "cross_view": 0.25,
+        "projection": 0.662
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 5.5",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F036",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "right_chin",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 2,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.496875,
+            0.76640625,
+            0.5479166666666667,
+            0.80078125
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5635416666666667,
+            0.80703125,
+            0.5875,
+            0.815625
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.5651,
+          "v": 0.102,
+          "diameter": 0.053,
+          "view_id": "right_profile",
+          "visibility": 0.937
+        },
+        {
+          "u": -0.4632,
+          "v": 0.0432,
+          "diameter": 0.0248,
+          "view_id": "right_profile",
+          "visibility": 0.886
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.498,
+        "segmentation": 0.424,
+        "classification": 0.255,
+        "localization": 0.492,
+        "cross_view": 0.25,
+        "projection": 0.492
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F037",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "chin_jaw",
+      "subregion_id": "right_chin",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.39895833333333336,
+            0.8515625,
+            0.40625,
+            0.8578125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.2794,
+          "v": 0.1061,
+          "diameter": 0.0144,
+          "view_id": "front",
+          "visibility": 0.936
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.349,
+        "segmentation": 0.296,
+        "classification": 0.375,
+        "localization": 0.15,
+        "cross_view": 0.25,
+        "projection": 0.15
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 5.4",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F038",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "glabella_brow",
+      "subregion_id": "right_eyebrow_region",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5697916666666667,
+            0.35625,
+            0.575,
+            0.36796875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.4657,
+          "v": 0.952,
+          "diameter": 0.0158,
+          "view_id": "right_profile",
+          "visibility": 0.888
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.571,
+        "segmentation": 0.485,
+        "classification": 0.375,
+        "localization": 0.062,
+        "cross_view": null,
+        "projection": 0.062
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 12.1",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Seen only in the right profile view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F039",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "right_lower_cheek",
+      "source_views": [
+        "front",
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 2,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.303125,
+            0.69140625,
+            0.3145833333333333,
+            0.70078125
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.39895833333333336,
+            0.68125,
+            0.4166666666666667,
+            0.68984375
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.43125,
+            0.68125,
+            0.4427083333333333,
+            0.68828125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.7543,
+          "v": 0.2984,
+          "diameter": 0.0192,
+          "view_id": "right_profile",
+          "visibility": 0.992
+        },
+        {
+          "u": -0.7058,
+          "v": 0.3006,
+          "diameter": 0.0124,
+          "view_id": "right_profile",
+          "visibility": 0.983
+        },
+        {
+          "u": -0.5715,
+          "v": 0.3608,
+          "diameter": 0.0216,
+          "view_id": "front",
+          "visibility": 0.755
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.33,
+        "segmentation": 0.28,
+        "classification": 0.375,
+        "localization": 0.843,
+        "cross_view": 0.7,
+        "projection": 0.843
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "2 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 4.9",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here."
+      ]
+    },
+    {
+      "finding_id": "F040",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "right_lower_eyelid",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.3697916666666667,
+            0.50859375,
+            0.378125,
+            0.5125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.3655,
+          "v": 0.659,
+          "diameter": 0.0144,
+          "view_id": "front",
+          "visibility": 0.894
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.327,
+        "segmentation": 0.278,
+        "classification": 0.375,
+        "localization": 0.39,
+        "cross_view": 0.25,
+        "projection": 0.39
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 5.0",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F041",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "right_malar",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.240625,
+            0.52890625,
+            0.253125,
+            0.54453125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.8398,
+          "v": 0.6199,
+          "diameter": 0.036,
+          "view_id": "front",
+          "visibility": 0.503
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.387,
+        "segmentation": 0.329,
+        "classification": 0.375,
+        "localization": 0.05,
+        "cross_view": 0.25,
+        "projection": 0.05
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 6.3",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F042",
+      "ontology_id": "enlarged_pores",
+      "display_name": "Enlarged follicular openings",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "perioral",
+      "subregion_id": "right_mouth_corner",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.214,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5072916666666667,
+            0.68125,
+            0.5510416666666667,
+            0.72578125
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.624,
+        "segmentation": 0.375,
+        "classification": 0.225,
+        "localization": 0.9,
+        "cross_view": null,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "unable_to_assess",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "open_comedone_like",
+          "note": "A dark plug in the opening, rather than only the opening, would favour this."
+        },
+        {
+          "ontology_id": "sebum_shine",
+          "note": "Oily skin exaggerates the shadow in every opening."
+        }
+      ],
+      "limitations": [
+        "Apparent pore size depends strongly on resolution, sharpening and sebum.",
+        "A density over an area, not a count. One opening is at or below the resolution of a normal photograph.",
+        "Seen only in the right profile view, so there is no cross-view confirmation."
+      ]
+    },
+    {
+      "finding_id": "F043",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_ala",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.758,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.546875,
+            0.59765625,
+            0.596875,
+            0.64921875
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.44,
+        "segmentation": 0.352,
+        "classification": 0.39,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 76% of the subregion affected",
+          "redness 7.1 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F044",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_ala",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.40729166666666666,
+            0.66640625,
+            0.428125,
+            0.6828125
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.2381,
+          "v": 0.3951,
+          "diameter": 0.0306,
+          "view_id": "front",
+          "visibility": 0.953
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.673,
+        "segmentation": 0.572,
+        "classification": 0.375,
+        "localization": 0.924,
+        "cross_view": 0.25,
+        "projection": 0.924
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 18.5",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F045",
+      "ontology_id": "uneven_pigmentation",
+      "display_name": "Uneven pigmentation",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_ala",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.329,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.546875,
+            0.59765625,
+            0.596875,
+            0.64921875
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.317,
+        "segmentation": 0.222,
+        "classification": 0.3,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "moderate",
+        "basis": [
+          "about 33% of the subregion affected",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "A confluent, symmetric patch would favour this."
+        },
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "Discrete marks at prior lesion sites would favour this."
+        }
+      ],
+      "limitations": [
+        "Highly sensitive to lighting uniformity, which this prototype measures but cannot correct.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F046",
+      "ontology_id": "uneven_surface_texture",
+      "display_name": "Uneven surface texture",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_ala",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.758,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.546875,
+            0.59765625,
+            0.596875,
+            0.64921875
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.533,
+        "segmentation": 0.373,
+        "classification": 0.27,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 76% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking",
+        "primaryConcern is acne_breakouts"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "closed_comedone_like",
+          "note": "Small, skin-coloured, dome-shaped bumps in a sebaceous zone would favour this."
+        },
+        {
+          "ontology_id": "folliculitis_like_pattern",
+          "note": "Bumps centred on follicles, some with a rim of redness."
+        },
+        {
+          "ontology_id": "enlarged_pores",
+          "note": "Openings rather than raised bumps, at the same follicular spacing."
+        },
+        {
+          "ontology_id": "surface_scaling",
+          "note": "Fine pale flakes lifting from the surface, and a history of dryness."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Powder, product residue and sharpening artefact all raise the same measurement."
+        }
+      ],
+      "limitations": [
+        "Says that the surface is not smooth, and nothing about why. A photograph lit from the front records a bump and a flake and a rough patch as the same small change in shading; telling them apart needs light from the side or a look in person. Elevation is not measured.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F047",
+      "ontology_id": "diffuse_erythema",
+      "display_name": "Diffuse erythema",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "diffuse_change",
+      "possible_condition_ids": [
+        "rosacea_like_pattern"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_sidewall",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.785,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5291666666666667,
+            0.56796875,
+            0.5916666666666667,
+            0.6234375
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.433,
+        "segmentation": 0.347,
+        "classification": 0.39,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 78% of the subregion affected",
+          "redness 6.9 a* units above the face median",
+          "no visible vessels were resolved",
+          "a single photograph cannot separate fixed redness from a transient flush"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "rosacea_like_pattern",
+          "note": "Centrofacial distribution without comedones would favour this."
+        },
+        {
+          "ontology_id": "eczematous_patch",
+          "note": "Erythema with scale and an ill-defined border would favour this."
+        },
+        {
+          "ontology_id": "seborrhoeic_dermatitis_like",
+          "note": "Greasy scale in the brow and nasolabial sites would favour this."
+        }
+      ],
+      "limitations": [
+        "A single photograph cannot separate fixed redness from a transient flush.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F048",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_sidewall",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.56875,
+            0.5703125,
+            0.5822916666666667,
+            0.58515625
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.4622,
+          "v": 0.5166,
+          "diameter": 0.0214,
+          "view_id": "right_profile",
+          "visibility": 0.886
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.428,
+        "segmentation": 0.363,
+        "classification": 0.255,
+        "localization": 0.539,
+        "cross_view": 0.25,
+        "projection": 0.539
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F049",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_sidewall",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5375,
+            0.53515625,
+            0.6072916666666667,
+            0.63984375
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.473,
+          "v": 0.5098,
+          "diameter": 0.0417,
+          "view_id": "right_profile",
+          "visibility": 0.892
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.655,
+        "segmentation": 0.556,
+        "classification": 0.375,
+        "localization": 0.625,
+        "cross_view": 0.25,
+        "projection": 0.625
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 16.9",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F050",
+      "ontology_id": "post_inflammatory_erythema",
+      "display_name": "Post-inflammatory-erythema-like mark",
+      "finding_type": "visual_morphology",
+      "category_id": "vascular",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_sidewall",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.546875,
+            0.5984375,
+            0.5885416666666666,
+            0.62421875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.4738,
+          "v": 0.4495,
+          "diameter": 0.0451,
+          "view_id": "right_profile",
+          "visibility": 0.892
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.358,
+        "segmentation": 0.304,
+        "classification": 0.285,
+        "localization": 0.64,
+        "cross_view": 0.25,
+        "projection": 0.64
+      },
+      "severity": {
+        "scale_id": "erythema_extent_v0",
+        "label": "not_assessed",
+        "basis": [
+          "no area was measurable"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes redness",
+        "skincareTriggers include exfoliating_acids"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "diffuse_erythema",
+          "note": "Redness without a discrete border is reported separately."
+        },
+        {
+          "ontology_id": "telangiectasia_like",
+          "note": "Redness that resolves into fine lines rather than a spot is reported separately."
+        }
+      ],
+      "limitations": [
+        "Harder to detect reliably in deeper skin tones, where it often reads as dark rather than red.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F051",
+      "ontology_id": "uneven_surface_texture",
+      "display_name": "Uneven surface texture",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "nose",
+      "subregion_id": "right_nasal_sidewall",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.689,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5291666666666667,
+            0.56796875,
+            0.5916666666666667,
+            0.6234375
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.507,
+        "segmentation": 0.355,
+        "classification": 0.27,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "moderate",
+        "basis": [
+          "about 69% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking",
+        "primaryConcern is acne_breakouts"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "closed_comedone_like",
+          "note": "Small, skin-coloured, dome-shaped bumps in a sebaceous zone would favour this."
+        },
+        {
+          "ontology_id": "folliculitis_like_pattern",
+          "note": "Bumps centred on follicles, some with a rim of redness."
+        },
+        {
+          "ontology_id": "enlarged_pores",
+          "note": "Openings rather than raised bumps, at the same follicular spacing."
+        },
+        {
+          "ontology_id": "surface_scaling",
+          "note": "Fine pale flakes lifting from the surface, and a history of dryness."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Powder, product residue and sharpening artefact all raise the same measurement."
+        }
+      ],
+      "limitations": [
+        "Says that the surface is not smooth, and nothing about why. A photograph lit from the front records a bump and a flake and a rough patch as the same small change in shading; telling them apart needs light from the side or a look in person. Elevation is not measured.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F052",
+      "ontology_id": "enlarged_pores",
+      "display_name": "Enlarged follicular openings",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nasolabial",
+      "subregion_id": "right_nasolabial_fold",
+      "source_views": [
+        "front",
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.137,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.38229166666666664,
+            0.703125,
+            0.4322916666666667,
+            0.7421875
+          ]
+        },
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.5197916666666667,
+            0.63359375,
+            0.584375,
+            0.6890625
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.621,
+        "segmentation": 0.373,
+        "classification": 0.225,
+        "localization": 0.9,
+        "cross_view": 0.602,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "unable_to_assess",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "open_comedone_like",
+          "note": "A dark plug in the opening, rather than only the opening, would favour this."
+        },
+        {
+          "ontology_id": "sebum_shine",
+          "note": "Oily skin exaggerates the shadow in every opening."
+        }
+      ],
+      "limitations": [
+        "Apparent pore size depends strongly on resolution, sharpening and sebum.",
+        "A density over an area, not a count. One opening is at or below the resolution of a normal photograph."
+      ]
+    },
+    {
+      "finding_id": "F053",
+      "ontology_id": "pigmented_macule",
+      "display_name": "Pigmented macule, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nasolabial",
+      "subregion_id": "right_nasolabial_fold",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.409375,
+            0.71328125,
+            0.43125,
+            0.73046875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.2333,
+          "v": 0.3187,
+          "diameter": 0.0396,
+          "view_id": "front",
+          "visibility": 0.955
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.375,
+        "segmentation": 0.319,
+        "classification": 0.375,
+        "localization": 0.671,
+        "cross_view": 0.25,
+        "projection": 0.671
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "minimal",
+        "basis": [
+          "1 discrete marks in this subregion",
+          "lightness contrast against surrounding skin: 6.0",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A mark where a spot used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "A sharply defined, uniform macule in a sun-exposed site would favour this."
+        },
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Confluent, roughly symmetric patches would favour this instead."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "A pigmented lesion that is changing or irregular needs in-person review, not this."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is darker than its surroundings and nothing more. Post-inflammatory pigment, a lentigo, a freckle and a naevus look the same here, and no pigmented lesion is screened for malignancy by this prototype.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F054",
+      "ontology_id": "uneven_surface_texture",
+      "display_name": "Uneven surface texture",
+      "finding_type": "visual_morphology",
+      "category_id": "texture",
+      "morphology_id": "surface_texture",
+      "possible_condition_ids": [
+        "seborrhoeic_dermatitis_like"
+      ],
+      "anatomical_region_id": "nasolabial",
+      "subregion_id": "right_nasolabial_fold",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 1.0,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.38229166666666664,
+            0.703125,
+            0.4322916666666667,
+            0.7421875
+          ]
+        }
+      ],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.633,
+        "segmentation": 0.443,
+        "classification": 0.27,
+        "localization": 0.9,
+        "cross_view": 0.25,
+        "projection": 0.9
+      },
+      "severity": {
+        "scale_id": "eczema_extent_v0",
+        "label": "marked",
+        "basis": [
+          "about 100% of the subregion involved",
+          "1 affected subregions in total",
+          "no crusting was looked for: it is not separable from scale at this resolution",
+          "itch and discomfort are user-reported, never observed"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image+questionnaire",
+      "questionnaire_support": [
+        "currentSymptoms includes flaking",
+        "primaryConcern is acne_breakouts"
+      ],
+      "differentials": [
+        {
+          "ontology_id": "closed_comedone_like",
+          "note": "Small, skin-coloured, dome-shaped bumps in a sebaceous zone would favour this."
+        },
+        {
+          "ontology_id": "folliculitis_like_pattern",
+          "note": "Bumps centred on follicles, some with a rim of redness."
+        },
+        {
+          "ontology_id": "enlarged_pores",
+          "note": "Openings rather than raised bumps, at the same follicular spacing."
+        },
+        {
+          "ontology_id": "surface_scaling",
+          "note": "Fine pale flakes lifting from the surface, and a history of dryness."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Powder, product residue and sharpening artefact all raise the same measurement."
+        }
+      ],
+      "limitations": [
+        "Says that the surface is not smooth, and nothing about why. A photograph lit from the front records a bump and a flake and a rough patch as the same small change in shading; telling them apart needs light from the side or a look in person. Elevation is not measured.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F055",
+      "ontology_id": "pigmented_patch",
+      "display_name": "Pigmented patch, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "patch",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "periorbital",
+      "subregion_id": "right_under_eye",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.219,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.3072916666666667,
+            0.5359375,
+            0.359375,
+            0.56171875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.4849,
+          "v": 0.5938,
+          "diameter": 0.0899,
+          "view_id": "front",
+          "visibility": 0.82
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.348,
+        "segmentation": 0.278,
+        "classification": 0.3,
+        "localization": 0.417,
+        "cross_view": 0.25,
+        "projection": 0.417
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "mild",
+        "basis": [
+          "about 22% of the subregion affected",
+          "lightness contrast against surrounding skin: 5.6",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Roughly symmetric patches on both cheeks or the upper lip would favour this."
+        },
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A patch where an eruption used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "Sharply bounded, uniform patches in sun-exposed sites would favour this."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Shadow across one cheek produces the same measurement; check the lighting first."
+        }
+      ],
+      "limitations": [
+        "This is the measurement - an area darker than the skin around it, too large to be one macule - and nothing more. Melasma, sun-related pigmentation, post-inflammatory pigment and a large naevus all present this way, and lighting across one cheek can imitate it. The distribution is reported separately and is what distinguishes these, not the patch itself.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F056",
+      "ontology_id": "hypopigmented_macule",
+      "display_name": "Lighter mark, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "macule",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "right_upper_cheek",
+      "source_views": [
+        "front"
+      ],
+      "distribution": "localized",
+      "count": 1,
+      "area_fraction": null,
+      "bounding_boxes": [
+        {
+          "view_id": "front",
+          "box": [
+            0.365625,
+            0.6203125,
+            0.37395833333333334,
+            0.62421875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.377,
+          "v": 0.4795,
+          "diameter": 0.0144,
+          "view_id": "front",
+          "visibility": 0.888
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.359,
+        "segmentation": 0.305,
+        "classification": 0.255,
+        "localization": 0.208,
+        "cross_view": 0.25,
+        "projection": 0.208
+      },
+      "severity": {
+        "scale_id": "not_applicable",
+        "label": "not_assessed",
+        "basis": []
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "sebum_shine",
+          "note": "A highlight on oily skin is the first thing to rule out, and it is not always colourless."
+        },
+        {
+          "ontology_id": "hypopigmented_patch",
+          "note": "A larger, ill-defined pale area is a different finding."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Makeup, sunscreen and scar tissue all read as lighter skin here."
+        }
+      ],
+      "limitations": [
+        "A photograph shows that a mark is lighter than its surroundings. Pityriasis alba, post-inflammatory hypopigmentation, vitiligo, a scar and a patch of sunscreen are not separable here, and glare is excluded only by a colourlessness test that an unusually matte highlight can pass.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (right profile) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F057",
+      "ontology_id": "pigmented_patch",
+      "display_name": "Pigmented patch, origin not determined",
+      "finding_type": "visual_morphology",
+      "category_id": "pigmentation",
+      "morphology_id": "patch",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "cheeks",
+      "subregion_id": "right_upper_cheek",
+      "source_views": [
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.252,
+      "bounding_boxes": [
+        {
+          "view_id": "right_profile",
+          "box": [
+            0.4322916666666667,
+            0.50234375,
+            0.5708333333333333,
+            0.54296875
+          ]
+        }
+      ],
+      "spots": [
+        {
+          "u": -0.6198,
+          "v": 0.6287,
+          "diameter": 0.0789,
+          "view_id": "right_profile",
+          "visibility": 0.958
+        }
+      ],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": 0.585,
+        "segmentation": 0.468,
+        "classification": 0.3,
+        "localization": 0.387,
+        "cross_view": 0.25,
+        "projection": 0.387
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "mild",
+        "basis": [
+          "about 25% of the subregion affected",
+          "lightness contrast against surrounding skin: 13.6",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "melasma_like_pigmentation",
+          "note": "Roughly symmetric patches on both cheeks or the upper lip would favour this."
+        },
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "A patch where an eruption used to be would favour this."
+        },
+        {
+          "ontology_id": "solar_lentigo_like",
+          "note": "Sharply bounded, uniform patches in sun-exposed sites would favour this."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Shadow across one cheek produces the same measurement; check the lighting first."
+        }
+      ],
+      "limitations": [
+        "This is the measurement - an area darker than the skin around it, too large to be one macule - and nothing more. Melasma, sun-related pigmentation, post-inflammatory pigment and a large naevus all present this way, and lighting across one cheek can imitate it. The distribution is reported separately and is what distinguishes these, not the patch itself.",
+        "Every view this was seen in was out of focus or too small for the detector to be confident about it.",
+        "Elevation is not measurable from a photograph, so a flat mark and a raised lesion are not separated here.",
+        "Another view covering this subregion (front) did not show it. The views disagree."
+      ]
+    },
+    {
+      "finding_id": "F058",
+      "ontology_id": "melasma_like_pigmentation",
+      "display_name": "Melasma-like pigmentation",
+      "finding_type": "possible_condition",
+      "category_id": "pigmentation",
+      "morphology_id": "patch",
+      "possible_condition_ids": [],
+      "anatomical_region_id": "nose",
+      "subregion_id": null,
+      "source_views": [
+        "left_profile",
+        "right_profile"
+      ],
+      "distribution": "diffuse",
+      "count": null,
+      "area_fraction": 0.3275,
+      "bounding_boxes": [],
+      "spots": [],
+      "segmentation_reference": null,
+      "confidences": {
+        "detection": null,
+        "segmentation": null,
+        "classification": 0.37,
+        "localization": 0.75,
+        "cross_view": 0.6,
+        "projection": null
+      },
+      "severity": {
+        "scale_id": "pigment_area_contrast_v0",
+        "label": "moderate",
+        "basis": [
+          "about 33% of the subregion affected",
+          "symmetry was not assessed; it needs both sides measured in the same light"
+        ]
+      },
+      "status": "low_confidence",
+      "evidence_source": "image",
+      "questionnaire_support": [],
+      "differentials": [
+        {
+          "ontology_id": "pigmented_patch",
+          "note": "The underlying measurement, without the symmetry claim."
+        },
+        {
+          "ontology_id": "post_inflammatory_hyperpigmentation",
+          "note": "Marks at former lesion sites, which can also be roughly symmetric."
+        },
+        {
+          "ontology_id": "unclassified_lesion",
+          "note": "Lighting that differs between the two sides produces the same symmetry."
+        }
+      ],
+      "limitations": [
+        "Epidermal and dermal melasma cannot be separated from ordinary RGB photographs; that needs clinical assessment or specialised imaging.",
+        "A distribution read across subregions, not a diagnosis.",
+        "Matching pigmented areas on both sides at: nasal ala.",
+        "Symmetric lighting produces symmetric measurements. If one side of the face was lit differently from the other, this pattern is not evidence of anything."
+      ]
+    }
+  ],
+  "unassessed_subregions": [
+    {
+      "subregion_id": "upper_forehead",
+      "reason": "A usable view faces it, but no skin was visible there to measure - hair, a beard or something covering it. Not assessed, rather than assessed and clear."
+    },
+    {
+      "subregion_id": "left_forehead",
+      "reason": "A usable view faces it, but no skin was visible there to measure - hair, a beard or something covering it. Not assessed, rather than assessed and clear."
+    },
+    {
+      "subregion_id": "right_forehead",
+      "reason": "A usable view faces it, but no skin was visible there to measure - hair, a beard or something covering it. Not assessed, rather than assessed and clear."
+    },
+    {
+      "subregion_id": "right_eyebrow_region",
+      "reason": "A usable view faces it, but no skin was visible there to measure - hair, a beard or something covering it. Not assessed, rather than assessed and clear."
+    },
+    {
+      "subregion_id": "left_upper_eyelid",
+      "reason": "A usable view faces it, but no skin was visible there to measure - hair, a beard or something covering it. Not assessed, rather than assessed and clear."
+    },
+    {
+      "subregion_id": "right_upper_eyelid",
+      "reason": "A usable view faces it, but no skin was visible there to measure - hair, a beard or something covering it. Not assessed, rather than assessed and clear."
+    },
+    {
+      "subregion_id": "columella",
+      "reason": "A usable view faces it, but no skin was visible there to measure - hair, a beard or something covering it. Not assessed, rather than assessed and clear."
+    },
+    {
+      "subregion_id": "upper_lip_area",
+      "reason": "A usable view faces it, but no skin was visible there to measure - hair, a beard or something covering it. Not assessed, rather than assessed and clear."
+    },
+    {
+      "subregion_id": "lower_lip_area",
+      "reason": "A usable view faces it, but no skin was visible there to measure - hair, a beard or something covering it. Not assessed, rather than assessed and clear."
+    },
+    {
+      "subregion_id": "left_ear",
+      "reason": "Outside the face mesh. Anchored just behind the left tragion; usually obscured by hair."
+    },
+    {
+      "subregion_id": "right_ear",
+      "reason": "Outside the face mesh. Anchored just behind the right tragion; usually obscured by hair."
+    },
+    {
+      "subregion_id": "neck",
+      "reason": "Only assessable if an optional photograph includes the neck."
+    }
+  ],
+  "escalation_flags": [
+    {
+      "code": "marked_severity",
+      "message": "7 finding(s) reached the highest label on their prototype scale. That is a reason to have this looked at in person, not a diagnosis."
+    },
+    {
+      "code": "widespread_unassessable",
+      "message": "3 findings could not be assessed from these photographs. Re-capture under even, diffuse light, or have the areas reviewed in person."
+    }
+  ],
+  "disclaimer": "This is an educational visual-analysis prototype, not a medical diagnostic device. It describes what is visible in photographs. It does not diagnose, and it does not give treatment or medication advice. A clinician should review anything that concerns you."
+}

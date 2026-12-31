@@ -1,0 +1,76 @@
+{
+  "sets": [
+    {
+      "id": "01",
+      "label": "Set 01 \u00b7 Ananya (breakouts)",
+      "report": "data/report-01.json",
+      "photos": {
+        "front": "samples/sets/01/front.jpg",
+        "left_profile": "samples/sets/01/left-side.jpg",
+        "right_profile": "samples/sets/01/right-side.jpg"
+      },
+      "findings": 58,
+      "usable_views": 3
+    },
+    {
+      "id": "02",
+      "label": "Set 02 \u00b7 Meera (eczema, reactive)",
+      "report": "data/report-02.json",
+      "photos": {
+        "front": "samples/sets/02/front.jpg",
+        "left_profile": "samples/sets/02/left-side.jpg",
+        "right_profile": "samples/sets/02/right-side.jpg"
+      },
+      "findings": 80,
+      "usable_views": 3
+    },
+    {
+      "id": "04",
+      "label": "Set 04 \u00b7 Divya (dark patches)",
+      "report": "data/report-04.json",
+      "photos": {
+        "front": "samples/sets/04/front.jpg",
+        "left_profile": "samples/sets/04/left-side.jpg",
+        "right_profile": "samples/sets/04/right-side.jpg"
+      },
+      "findings": 61,
+      "usable_views": 3
+    },
+    {
+      "id": "08",
+      "label": "Set 08 \u00b7 Ananya (breakouts)",
+      "report": "data/report-08.json",
+      "photos": {
+        "front": "samples/sets/08/front.jpg",
+        "left_profile": "samples/sets/08/left-side.jpg",
+        "right_profile": "samples/sets/08/right-side.jpg"
+      },
+      "findings": 53,
+      "usable_views": 3
+    },
+    {
+      "id": "10",
+      "label": "Set 10 \u00b7 Meera (eczema, reactive)",
+      "report": "data/report-10.json",
+      "photos": {
+        "front": "samples/sets/10/front.jpg",
+        "left_profile": "samples/sets/10/left-side.jpg",
+        "right_profile": "samples/sets/10/right-side.jpg"
+      },
+      "findings": 59,
+      "usable_views": 3
+    },
+    {
+      "id": "12",
+      "label": "Set 12 \u00b7 Divya (dark patches)",
+      "report": "data/report-12.json",
+      "photos": {
+        "front": "samples/sets/12/front.jpg",
+        "left_profile": "samples/sets/12/left-side.jpg",
+        "right_profile": "samples/sets/12/right-side.jpg"
+      },
+      "findings": 64,
+      "usable_views": 3
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# Publishes the dashboard to GitHub Pages.
+#
+# The site root has to mirror what serve.py serves, or every relative path on
+# the pages breaks: serve.py puts web/ at / and samples/ at /samples/, and the
+# pages ask for things like samples/sets/12/front.jpg and data/report-01.json.
+# So this copies web/ to the root of the artifact and samples/ underneath it.
+# Nothing in the HTML or JavaScript needs to know which of the two is serving
+# it - there is not one absolute path in the whole of web/.
+#
+# What the published copy cannot do: measure a photograph. That needs Python,
+# MediaPipe and a model file. intake.js probes for the pipeline on load and
+# says so plainly rather than failing at the submit button.
+
+name: Deploy dashboard to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Pages needs to write to the deployment, and the job signs its artifact.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish rather than cancelling it halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -r web/. _site/
+          mkdir -p _site/samples
+          cp -r samples/. _site/samples/
+
+      # The reports are tracked, so they should already be here. If they are
+      # not, the pages would load and then sit empty with a fetch error in the
+      # console, which is a miserable thing to debug from a screenshot. Fail
+      # the build instead and say which file is missing.
+      - name: Check the demo data came along
+        run: |
+          missing=0
+          for f in _site/data/samples.json _site/data/ontology.json _site/data/regions.json; do
+            [ -f "$f" ] || { echo "missing: $f"; missing=1; }
+          done
+          count=$(ls _site/data/report-*.json 2>/dev/null | wc -l)
+          echo "report files: $count"
+          [ "$count" -gt 0 ] || { echo "missing: no data/report-*.json - the pages will render nothing"; missing=1; }
+          photos=$(find _site/samples/sets -name 'front.jpg' 2>/dev/null | wc -l)
+          echo "sample people: $photos"
+          exit $missing
+
+      # enablement: true turns Pages on for the repository if it is off, so a
+      # fresh clone or fork does not have to visit Settings first. Without it
+      # the deploy job fails with "Pages is not enabled", which looks like a
+      # broken workflow rather than a missing setting.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
