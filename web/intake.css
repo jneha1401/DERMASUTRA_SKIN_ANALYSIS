@@ -11,6 +11,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The sticky header's height, named once so .static-notice can park directly
+   underneath it instead of sliding behind it. Change the header's padding and
+   this has to change with it. */
+:root { --intake-top-h: 50px; }
+
 .intake-top {
   display: flex;
   align-items: center;
@@ -84,6 +89,16 @@ body {
    dashboard's (--accent). This page loads quiz.css and intake.css only, so
    anything from styles.css resolves to nothing here. */
 .static-notice {
+  /* Sticky, because the first version of this sat at the top of the page and
+     scrolled away the moment the questionnaire got going. Someone then filled
+     in all eight steps and only found out at the submit button - which is the
+     exact thing the notice exists to prevent. It has to stay on screen for the
+     whole walk through the form, so it travels with it.
+     quiz.js is a faithful copy of the live product's questionnaire and is not
+     this project's to change, so the submit button itself is left alone. */
+  position: sticky;
+  top: var(--intake-top-h);
+  z-index: 5;
   max-width: 44rem;
   margin: 0 auto 1.75rem;
   padding: 0.95rem 1.15rem;
